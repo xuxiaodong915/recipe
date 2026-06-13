@@ -92,6 +92,36 @@ function clearCheckedItems(userId) {
   return request('/shopping-list/checked/clear?user_id=' + encodeURIComponent(userId), 'DELETE')
 }
 
+/**
+ * Image APIs
+ */
+function listImages() {
+  return request('/images')
+}
+
+function updateRecipeImage(recipeId, imageUrl) {
+  return request('/recipes/' + recipeId + '/image', 'PUT', { image_url: imageUrl })
+}
+
+/**
+ * Message Board APIs
+ */
+function createMessage(userId, userName, content, recipeId) {
+  const data = { user_id: userId, user_name: userName, content }
+  if (recipeId) data.recipe_id = recipeId
+  return request('/messages', 'POST', data)
+}
+
+function getMessages(page = 1, size = 20, recipeId) {
+  let data = { page, size }
+  if (recipeId) data.recipe_id = recipeId
+  return request('/messages', 'GET', data)
+}
+
+function deleteMessage(id, userId) {
+  return request('/messages/' + id + '?user_id=' + encodeURIComponent(userId), 'DELETE')
+}
+
 module.exports = {
   getDailyRecommend,
   getRecipes,
@@ -105,5 +135,10 @@ module.exports = {
   addIngredientsFromRecipe,
   updateShoppingItem,
   deleteShoppingItem,
-  clearCheckedItems
+  clearCheckedItems,
+  listImages,
+  updateRecipeImage,
+  createMessage,
+  getMessages,
+  deleteMessage
 }

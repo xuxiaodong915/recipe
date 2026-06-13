@@ -25,7 +25,9 @@ Page({
     cardWidth: 375,
     _moving: false,
     isFavorited: false,
-    favoriteIds: new Set()
+    favoriteIds: new Set(),
+    showGallery: false,
+    galleryImages: []
   },
 
   // Touch state
@@ -279,5 +281,115 @@ Page({
     wx.navigateTo({
       url: `/pages/recipe-detail/recipe-detail?id=${currentRecipe.id}`
     })
+  },
+
+  goToMessages() {
+    const { currentRecipe } = this.data
+    wx.navigateTo({
+      url: `/pages/message-board/message-board?recipe_id=${currentRecipe.id}&recipe_name=${encodeURIComponent(currentRecipe.name)}`
+    })
+  },
+
+  /**
+   * Replace current recipe image - same flow as recipe-detail
+   */
+  replaceCurrentImage() {
+    const { currentRecipe } = this.data
+    if (!currentRecipe.id) return
+
+    wx.showActionSheet({
+      itemList: ['从手机相册选择', '拍照', '从已上传图片选择'],
+      success: (res) => {
+        if (res.tapIndex === 2) {
+          this.chooseFromGallery()
+          return
+        }
+        wx.chooseMedia({
+          mediaType: ['image'],
+          sourceType: [res.tapIndex === 0 ? 'album' : 'camera'],
+          count: 1,
+          sizeType: ['compressed'],
+          success: (mediaRes) => {
+            this.uploadCurrentImage(mediaRes.tempFiles[0].tempFilePath, currentRecipe.id)
+          }
+        })
+      }
+    })
+  },
+
+  async uploadCurrentImage(filePath, recipeId) {
+    const app = getApp()
+    const uploadUrl = app.globalData.baseUrl + '/upload'
+
+    util.showLoading('上传中...')
+    try {
+      const res = await new Promise((resolve, reject) => {
+        wx.uploadFile({
+          url: uploadUrl,
+          filePath: filePath,
+          name: 'file',
+          formData: { recipe_id: recipeId },
+          success: (res) => {
+            if (res.statusCode >= 200 && res.statusCode < 300) {
+              resolve(JSON.parse(res.data))
+            } else {
+              reject({ msg: '上传失败' })
+            }
+          },
+          fail: () => reject({ msg: '网络错误' })
+        })
+      })
+
+      app.globalData.updatedImages[recipeId] = Date.now()
+      util.hideLoading()
+      util.showToast('图片已更换', 'success')
+
+      // Reload data to get updated image
+      this.loadData(false)
+    } catch (err) {
+      util.hideLoading()
+      util.showToast(err.msg || '上传失败')
+    }
+  },
+
+  async chooseFromGallery() {
+    this.setData({ loading: true })
+    try {
+      const images = await api.listImages()
+      const baseUrl = getApp().globalData.baseUrl
+      const host = baseUrl.replace(/\/api$/, '')
+      const resolved = (images || []).map(img => ({
+        ...img,
+        url: host + img.url
+      }))
+      this.setData({
+        loading: false,
+        showGallery: true,
+        galleryImages: resolved
+      })
+    } catch (err) {
+      this.setData({ loading: false })
+      util.showToast('加载图片库失败')
+    }
+  },
+
+  async selectGalleryImage(e) {
+    const imageUrl = e.currentTarget.dataset.url
+    const { currentRecipe } = this.data
+    this.setData({ showGallery: false })
+
+    try {
+      await api.updateRecipeImage(currentRecipe.id, imageUrl)
+      const app = getApp()
+      app.globalData.updatedImages[currentRecipe.id] = Date.now()
+      util.showToast('图片已更换', 'success')
+      this.loadData(false)
+    } catch (err) {
+      util.showToast(err.msg || '更换失败')
+    }
+  },
+
+  closeGallery() {
+    this.setData({ showGallery: false })
   }
 })

@@ -25,7 +25,7 @@ func Load() *Config {
 	return &Config{
 		ServerPort: port,
 		DBHost:     getEnv("DB_HOST", "127.0.0.1"),
-		DBPort:     getEnv("DB_PORT", "3306"),
+		DBPort:     getEnv("DB_PORT", "3307"),
 		DBUser:     getEnv("DB_USER", "root"),
 		DBPass:     getEnv("DB_PASS", "root"),
 		DBName:     getEnv("DB_NAME", "recipes"),

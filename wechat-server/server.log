@@ -1,0 +1,454 @@
+2026/06/13 08:52:43 Database initialized successfully
+2026/06/13 08:52:43 Seed completed: 8 categories, 28 recipes
+[GIN-debug] [WARNING] Creating an Engine instance with the Logger and Recovery middleware already attached.
+
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] GET    /api/recipes/daily        --> go-chain/handlers.GetDailyRecommend (4 handlers)
+[GIN-debug] GET    /api/recipes              --> go-chain/handlers.GetRecipes (4 handlers)
+[GIN-debug] GET    /api/recipes/:id          --> go-chain/handlers.GetRecipeByID (4 handlers)
+[GIN-debug] GET    /api/categories           --> go-chain/handlers.GetCategories (4 handlers)
+[GIN-debug] POST   /api/favorites            --> go-chain/handlers.AddFavorite (4 handlers)
+[GIN-debug] DELETE /api/favorites/:recipe_id --> go-chain/handlers.RemoveFavorite (4 handlers)
+[GIN-debug] GET    /api/favorites            --> go-chain/handlers.GetFavorites (4 handlers)
+[GIN-debug] GET    /api/shopping-list        --> go-chain/handlers.GetShoppingList (4 handlers)
+[GIN-debug] POST   /api/shopping-list        --> go-chain/handlers.AddShoppingItem (4 handlers)
+[GIN-debug] POST   /api/shopping-list/from-recipe --> go-chain/handlers.AddShoppingFromRecipe (4 handlers)
+[GIN-debug] PUT    /api/shopping-list/:id    --> go-chain/handlers.UpdateShoppingItem (4 handlers)
+[GIN-debug] DELETE /api/shopping-list/:id    --> go-chain/handlers.DeleteShoppingItem (4 handlers)
+[GIN-debug] DELETE /api/shopping-list/checked/clear --> go-chain/handlers.ClearCheckedItems (4 handlers)
+[GIN-debug] POST   /api/upload               --> go-chain/handlers.UploadImage (4 handlers)
+[GIN-debug] GET    /api/images               --> go-chain/handlers.ListImages (4 handlers)
+[GIN-debug] PUT    /api/recipes/:id/image    --> go-chain/handlers.UpdateRecipeImage (4 handlers)
+[GIN-debug] POST   /api/recipes/assign-images --> go-chain/handlers.AssignImages (4 handlers)
+[GIN-debug] GET    /uploads/*filepath        --> github.com/gin-gonic/gin.(*RouterGroup).createStaticHandler.func1 (4 handlers)
+[GIN-debug] HEAD   /uploads/*filepath        --> github.com/gin-gonic/gin.(*RouterGroup).createStaticHandler.func1 (4 handlers)
+[GIN-debug] GET    /images/*filepath         --> github.com/gin-gonic/gin.(*RouterGroup).createStaticHandler.func1 (4 handlers)
+[GIN-debug] HEAD   /images/*filepath         --> github.com/gin-gonic/gin.(*RouterGroup).createStaticHandler.func1 (4 handlers)
+2026/06/13 08:52:43 Server starting on :8080
+[GIN-debug] [WARNING] You trusted all proxies, this is NOT safe. We recommend you to set a value.
+Please check https://github.com/gin-gonic/gin/blob/master/docs/doc.md#dont-trust-all-proxies for details.
+[GIN-debug] Listening and serving HTTP on :8080
+[GIN] 2026/06/13 - 08:52:48 | 200 |   2.87ms |             ::1 | GET      "/api/categories"
+[GIN] 2026/06/13 - 08:52:48 | 200 |  20.47ms |             ::1 | GET      "/api/recipes/daily"
+[GIN] 2026/06/13 - 08:54:16 | 200 |  40.64ms |  192.168.66.141 | GET      "/api/recipes/daily"
+[GIN] 2026/06/13 - 08:54:16 | 200 |  29.92ms |  192.168.66.141 | GET      "/api/favorites?user_id=demo_user_001"
+[GIN] 2026/06/13 - 08:54:21 | 200 |   8.11ms |  192.168.66.141 | GET      "/api/favorites?user_id=demo_user_001"
+[GIN] 2026/06/13 - 08:54:23 | 200 |  26.61ms |  192.168.66.141 | GET      "/api/recipes/daily"
+[GIN] 2026/06/13 - 08:54:23 | 200 |  12.42ms |  192.168.66.141 | GET      "/api/favorites?user_id=demo_user_001"
+[GIN] 2026/06/13 - 08:54:30 | 200 |   7.28ms |  192.168.66.141 | GET      "/api/favorites?user_id=demo_user_001"
+[GIN] 2026/06/13 - 08:54:31 | 200 |   4.52ms |  192.168.66.141 | GET      "/api/shopping-list?user_id=demo_user_001"
+[GIN] 2026/06/13 - 08:54:35 | 200 |   7.94ms |  192.168.66.141 | GET      "/api/favorites?user_id=demo_user_001"
+[GIN] 2026/06/13 - 08:54:35 | 200 |  28.64ms |  192.168.66.141 | GET      "/api/recipes/daily"
+[GIN] 2026/06/13 - 08:54:41 | 200 |   8.92ms |  192.168.66.141 | GET      "/api/favorites?user_id=demo_user_001"
+[GIN] 2026/06/13 - 08:54:41 | 200 |  19.72ms |  192.168.66.141 | GET      "/api/recipes/daily"
+[GIN] 2026/06/13 - 08:54:49 | 200 |   5.74ms |  192.168.66.141 | GET      "/api/favorites?user_id=demo_user_001"
+[GIN] 2026/06/13 - 08:54:49 | 200 |  18.35ms |  192.168.66.141 | GET      "/api/recipes/daily"
+[GIN] 2026/06/13 - 08:54:51 | 200 |    7.4ms |  192.168.66.141 | GET      "/api/favorites?user_id=demo_user_001"
+[GIN] 2026/06/13 - 08:54:53 | 200 | 100.85ms |  192.168.66.141 | GET      "/api/shopping-list?user_id=demo_user_001"
+[GIN] 2026/06/13 - 08:55:03 | 200 |  13.83ms |  192.168.66.141 | GET      "/api/favorites?user_id=demo_user_001"
+[GIN] 2026/06/13 - 08:55:03 | 200 |  61.96ms |  192.168.66.141 | GET      "/api/recipes/daily"
+[GIN] 2026/06/13 - 08:55:07 | 200 |  27.95ms |  192.168.66.141 | GET      "/api/recipes/8"
+[GIN] 2026/06/13 - 08:55:07 | 200 |  12.27ms |  192.168.66.141 | GET      "/api/favorites?user_id=demo_user_001"
+[GIN] 2026/06/13 - 08:55:10 | 201 |  36.46ms |  192.168.66.141 | POST     "/api/shopping-list/from-recipe"
+[GIN] 2026/06/13 - 08:55:13 | 200 | 190.27ms |  192.168.66.141 | GET      "/api/shopping-list?user_id=demo_user_001"
+[GIN] 2026/06/13 - 08:55:14 | 200 |  17.32ms |  192.168.66.141 | GET      "/api/favorites?user_id=demo_user_001"
+[GIN] 2026/06/13 - 08:55:17 | 200 |  15.45ms |  192.168.66.141 | GET      "/api/categories"
+[GIN] 2026/06/13 - 08:55:17 | 200 |  49.87ms |  192.168.66.141 | GET      "/api/recipes?page=1&size=20"
+[GIN] 2026/06/13 - 08:55:20 | 200 |   4.72ms |  192.168.66.141 | GET      "/api/favorites?user_id=demo_user_001"
+[GIN] 2026/06/13 - 08:55:27 | 200 |  11.21ms |  192.168.66.141 | GET      "/api/recipes?page=2&size=20"
+[GIN] 2026/06/13 - 08:55:28 | 200 |  10.01ms |  192.168.66.141 | GET      "/api/favorites?user_id=demo_user_001"
+[GIN] 2026/06/13 - 08:55:28 | 200 |  47.67ms |  192.168.66.141 | GET      "/api/recipes/daily"
+[GIN] 2026/06/13 - 08:56:12 | 200 |  14.72ms |  192.168.66.141 | GET      "/api/recipes/daily"
+[GIN] 2026/06/13 - 08:56:13 | 200 |  12.34ms |  192.168.66.141 | GET      "/api/favorites?user_id=demo_user_001"
+[GIN] 2026/06/13 - 08:56:26 | 200 |  11.99ms |  192.168.66.141 | GET      "/api/favorites?user_id=demo_user_001"
+[GIN] 2026/06/13 - 08:56:37 | 200 |  13.69ms |  192.168.66.141 | GET      "/api/recipes?page=1&size=20&category_id=5"
+[GIN] 2026/06/13 - 08:56:38 | 200 |  12.73ms |  192.168.66.141 | GET      "/api/recipes?page=1&size=20&category_id=6"
+[GIN] 2026/06/13 - 08:56:39 | 200 |  16.85ms |  192.168.66.141 | GET      "/api/recipes?page=1&size=20&category_id=3"
+[GIN] 2026/06/13 - 08:56:40 | 200 |  13.88ms |  192.168.66.141 | GET      "/api/recipes?page=1&size=20&category_id=5"
+[GIN] 2026/06/13 - 08:56:41 | 200 |   8.99ms |  192.168.66.141 | GET      "/api/recipes?page=1&size=20&category_id=1"
+[GIN] 2026/06/13 - 08:57:10 | 200 |  17.46ms |  192.168.66.141 | GET      "/api/recipes/daily"
+[GIN] 2026/06/13 - 08:57:10 | 200 |   4.78ms |  192.168.66.141 | GET      "/api/favorites?user_id=demo_user_001"
+[GIN] 2026/06/13 - 09:14:09 | 200 |  12.43ms |  192.168.66.141 | GET      "/api/favorites?user_id=demo_user_001"
+[GIN] 2026/06/13 - 09:14:10 | 200 |  49.54ms |  192.168.66.141 | GET      "/api/shopping-list?user_id=demo_user_001"
+[GIN] 2026/06/13 - 09:14:11 | 200 |  38.74ms |  192.168.66.141 | GET      "/api/favorites?user_id=demo_user_001"
+[GIN] 2026/06/13 - 09:14:13 | 200 |  36.34ms |  192.168.66.141 | GET      "/api/recipes/daily"
+[GIN] 2026/06/13 - 09:14:13 | 200 |  41.26ms |  192.168.66.141 | GET      "/api/favorites?user_id=demo_user_001"
+[GIN] 2026/06/13 - 09:14:13 | 200 |  11.39ms |  192.168.66.141 | GET      "/api/favorites?user_id=demo_user_001"
+[GIN] 2026/06/13 - 09:41:24 | 200 |  19.88ms |  192.168.66.141 | GET      "/api/recipes/daily"
+[GIN] 2026/06/13 - 09:41:24 | 200 |  24.72ms |  192.168.66.141 | GET      "/api/favorites?user_id=demo_user_001"
+[GIN] 2026/06/13 - 09:41:29 | 200 |   6.74ms |  192.168.66.141 | GET      "/api/favorites?user_id=demo_user_001"
+[GIN] 2026/06/13 - 09:41:29 | 200 |  23.38ms |  192.168.66.141 | GET      "/api/recipes/daily"
+[GIN] 2026/06/13 - 09:42:31 | 200 |  14.51ms |             ::1 | GET      "/api/recipes/daily"
+[GIN] 2026/06/13 - 09:42:37 | 200 |  11.19ms |             ::1 | GET      "/api/recipes/daily"
+2026/06/13 09:43:22 Database initialized successfully
+2026/06/13 09:43:22 Seed data already exists, skipping
+[GIN-debug] [WARNING] Creating an Engine instance with the Logger and Recovery middleware already attached.
+
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] GET    /api/recipes/daily        --> go-chain/handlers.GetDailyRecommend (4 handlers)
+[GIN-debug] GET    /api/recipes              --> go-chain/handlers.GetRecipes (4 handlers)
+[GIN-debug] GET    /api/recipes/:id          --> go-chain/handlers.GetRecipeByID (4 handlers)
+[GIN-debug] GET    /api/categories           --> go-chain/handlers.GetCategories (4 handlers)
+[GIN-debug] POST   /api/favorites            --> go-chain/handlers.AddFavorite (4 handlers)
+[GIN-debug] DELETE /api/favorites/:recipe_id --> go-chain/handlers.RemoveFavorite (4 handlers)
+[GIN-debug] GET    /api/favorites            --> go-chain/handlers.GetFavorites (4 handlers)
+[GIN-debug] GET    /api/shopping-list        --> go-chain/handlers.GetShoppingList (4 handlers)
+[GIN-debug] POST   /api/shopping-list        --> go-chain/handlers.AddShoppingItem (4 handlers)
+[GIN-debug] POST   /api/shopping-list/from-recipe --> go-chain/handlers.AddShoppingFromRecipe (4 handlers)
+[GIN-debug] PUT    /api/shopping-list/:id    --> go-chain/handlers.UpdateShoppingItem (4 handlers)
+[GIN-debug] DELETE /api/shopping-list/:id    --> go-chain/handlers.DeleteShoppingItem (4 handlers)
+[GIN-debug] DELETE /api/shopping-list/checked/clear --> go-chain/handlers.ClearCheckedItems (4 handlers)
+[GIN-debug] POST   /api/upload               --> go-chain/handlers.UploadImage (4 handlers)
+[GIN-debug] GET    /api/images               --> go-chain/handlers.ListImages (4 handlers)
+[GIN-debug] PUT    /api/recipes/:id/image    --> go-chain/handlers.UpdateRecipeImage (4 handlers)
+[GIN-debug] POST   /api/recipes/assign-images --> go-chain/handlers.AssignImages (4 handlers)
+[GIN-debug] GET    /uploads/*filepath        --> github.com/gin-gonic/gin.(*RouterGroup).createStaticHandler.func1 (4 handlers)
+[GIN-debug] HEAD   /uploads/*filepath        --> github.com/gin-gonic/gin.(*RouterGroup).createStaticHandler.func1 (4 handlers)
+[GIN-debug] GET    /images/*filepath         --> github.com/gin-gonic/gin.(*RouterGroup).createStaticHandler.func1 (4 handlers)
+[GIN-debug] HEAD   /images/*filepath         --> github.com/gin-gonic/gin.(*RouterGroup).createStaticHandler.func1 (4 handlers)
+2026/06/13 09:43:22 Server starting on :8080
+[GIN-debug] [WARNING] You trusted all proxies, this is NOT safe. We recommend you to set a value.
+Please check https://github.com/gin-gonic/gin/blob/master/docs/doc.md#dont-trust-all-proxies for details.
+[GIN-debug] Listening and serving HTTP on :8080
+[GIN] 2026/06/13 - 09:43:22 | 200 |  35.51ms |       127.0.0.1 | GET      "/api/recipes/daily"
+2026/06/13 09:53:15 Database initialized successfully
+2026/06/13 09:53:15 Seed data already exists, skipping
+[GIN-debug] [WARNING] Creating an Engine instance with the Logger and Recovery middleware already attached.
+
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] GET    /api/recipes/daily        --> go-chain/handlers.GetDailyRecommend (4 handlers)
+[GIN-debug] GET    /api/recipes              --> go-chain/handlers.GetRecipes (4 handlers)
+[GIN-debug] GET    /api/recipes/:id          --> go-chain/handlers.GetRecipeByID (4 handlers)
+[GIN-debug] GET    /api/categories           --> go-chain/handlers.GetCategories (4 handlers)
+[GIN-debug] POST   /api/favorites            --> go-chain/handlers.AddFavorite (4 handlers)
+[GIN-debug] DELETE /api/favorites/:recipe_id --> go-chain/handlers.RemoveFavorite (4 handlers)
+[GIN-debug] GET    /api/favorites            --> go-chain/handlers.GetFavorites (4 handlers)
+[GIN-debug] GET    /api/shopping-list        --> go-chain/handlers.GetShoppingList (4 handlers)
+[GIN-debug] POST   /api/shopping-list        --> go-chain/handlers.AddShoppingItem (4 handlers)
+[GIN-debug] POST   /api/shopping-list/from-recipe --> go-chain/handlers.AddShoppingFromRecipe (4 handlers)
+[GIN-debug] PUT    /api/shopping-list/:id    --> go-chain/handlers.UpdateShoppingItem (4 handlers)
+[GIN-debug] DELETE /api/shopping-list/:id    --> go-chain/handlers.DeleteShoppingItem (4 handlers)
+[GIN-debug] DELETE /api/shopping-list/checked/clear --> go-chain/handlers.ClearCheckedItems (4 handlers)
+[GIN-debug] POST   /api/upload               --> go-chain/handlers.UploadImage (4 handlers)
+[GIN-debug] GET    /api/images               --> go-chain/handlers.ListImages (4 handlers)
+[GIN-debug] PUT    /api/recipes/:id/image    --> go-chain/handlers.UpdateRecipeImage (4 handlers)
+[GIN-debug] POST   /api/recipes/assign-images --> go-chain/handlers.AssignImages (4 handlers)
+[GIN-debug] GET    /uploads/*filepath        --> github.com/gin-gonic/gin.(*RouterGroup).createStaticHandler.func1 (4 handlers)
+[GIN-debug] HEAD   /uploads/*filepath        --> github.com/gin-gonic/gin.(*RouterGroup).createStaticHandler.func1 (4 handlers)
+[GIN-debug] GET    /images/*filepath         --> github.com/gin-gonic/gin.(*RouterGroup).createStaticHandler.func1 (4 handlers)
+[GIN-debug] HEAD   /images/*filepath         --> github.com/gin-gonic/gin.(*RouterGroup).createStaticHandler.func1 (4 handlers)
+2026/06/13 09:53:15 Server starting on :8080
+[GIN-debug] [WARNING] You trusted all proxies, this is NOT safe. We recommend you to set a value.
+Please check https://github.com/gin-gonic/gin/blob/master/docs/doc.md#dont-trust-all-proxies for details.
+[GIN-debug] Listening and serving HTTP on :8080
+[GIN] 2026/06/13 - 09:53:19 | 200 |      2ms |             ::1 | GET      "/api/categories"
+2026/06/13 10:12:24 Database initialized successfully
+2026/06/13 10:12:24 Seed data already exists, skipping
+[GIN-debug] [WARNING] Creating an Engine instance with the Logger and Recovery middleware already attached.
+
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] GET    /api/recipes/daily        --> go-chain/handlers.GetDailyRecommend (4 handlers)
+[GIN-debug] GET    /api/recipes              --> go-chain/handlers.GetRecipes (4 handlers)
+[GIN-debug] GET    /api/recipes/:id          --> go-chain/handlers.GetRecipeByID (4 handlers)
+[GIN-debug] GET    /api/categories           --> go-chain/handlers.GetCategories (4 handlers)
+[GIN-debug] POST   /api/favorites            --> go-chain/handlers.AddFavorite (4 handlers)
+[GIN-debug] DELETE /api/favorites/:recipe_id --> go-chain/handlers.RemoveFavorite (4 handlers)
+[GIN-debug] GET    /api/favorites            --> go-chain/handlers.GetFavorites (4 handlers)
+[GIN-debug] GET    /api/shopping-list        --> go-chain/handlers.GetShoppingList (4 handlers)
+[GIN-debug] POST   /api/shopping-list        --> go-chain/handlers.AddShoppingItem (4 handlers)
+[GIN-debug] POST   /api/shopping-list/from-recipe --> go-chain/handlers.AddShoppingFromRecipe (4 handlers)
+[GIN-debug] PUT    /api/shopping-list/:id    --> go-chain/handlers.UpdateShoppingItem (4 handlers)
+[GIN-debug] DELETE /api/shopping-list/:id    --> go-chain/handlers.DeleteShoppingItem (4 handlers)
+[GIN-debug] DELETE /api/shopping-list/checked/clear --> go-chain/handlers.ClearCheckedItems (4 handlers)
+[GIN-debug] POST   /api/upload               --> go-chain/handlers.UploadImage (4 handlers)
+[GIN-debug] GET    /api/images               --> go-chain/handlers.ListImages (4 handlers)
+[GIN-debug] PUT    /api/recipes/:id/image    --> go-chain/handlers.UpdateRecipeImage (4 handlers)
+[GIN-debug] POST   /api/recipes/assign-images --> go-chain/handlers.AssignImages (4 handlers)
+[GIN-debug] GET    /uploads/*filepath        --> github.com/gin-gonic/gin.(*RouterGroup).createStaticHandler.func1 (4 handlers)
+[GIN-debug] HEAD   /uploads/*filepath        --> github.com/gin-gonic/gin.(*RouterGroup).createStaticHandler.func1 (4 handlers)
+[GIN-debug] GET    /images/*filepath         --> github.com/gin-gonic/gin.(*RouterGroup).createStaticHandler.func1 (4 handlers)
+[GIN-debug] HEAD   /images/*filepath         --> github.com/gin-gonic/gin.(*RouterGroup).createStaticHandler.func1 (4 handlers)
+2026/06/13 10:12:24 Server starting on :8080
+[GIN-debug] [WARNING] You trusted all proxies, this is NOT safe. We recommend you to set a value.
+Please check https://github.com/gin-gonic/gin/blob/master/docs/doc.md#dont-trust-all-proxies for details.
+[GIN-debug] Listening and serving HTTP on :8080
+[GIN-debug] [ERROR] listen tcp :8080: bind: Only one usage of each socket address (protocol/network address/port) is normally permitted.
+2026/06/13 10:12:24 Failed to start server: listen tcp :8080: bind: Only one usage of each socket address (protocol/network address/port) is normally permitted.
+[GIN] 2026/06/13 - 10:13:38 | 200 |  19.67ms |             ::1 | GET      "/api/recipes/daily"
+[GIN] 2026/06/13 - 10:13:38 | 200 |   2.19ms |             ::1 | GET      "/api/categories"
+[GIN] 2026/06/13 - 10:14:32 | 200 |   2.52ms |  192.168.66.141 | GET      "/api/categories"
+[GIN] 2026/06/13 - 10:15:43 | 200 | 253.98ms |  192.168.66.141 | GET      "/api/recipes/daily"
+[GIN] 2026/06/13 - 10:15:43 | 200 | 215.83ms |  192.168.66.141 | GET      "/api/favorites?user_id=demo_user_001"
+[GIN] 2026/06/13 - 10:15:43 | 200 | 121.59ms |  192.168.66.141 | GET      "/api/categories"
+[GIN] 2026/06/13 - 10:15:43 | 200 | 129.08ms |  192.168.66.141 | GET      "/api/recipes?page=1&size=20"
+[GIN] 2026/06/13 - 10:15:45 | 200 |      8ms |  192.168.66.141 | GET      "/api/favorites?user_id=demo_user_001"
+[GIN] 2026/06/13 - 10:15:46 | 200 |  13.73ms |  192.168.66.141 | GET      "/api/favorites?user_id=demo_user_001"
+[GIN] 2026/06/13 - 10:15:46 | 200 |  48.81ms |  192.168.66.141 | GET      "/api/recipes/daily"
+[GIN] 2026/06/13 - 10:15:50 | 200 |   6.34ms |  192.168.66.141 | GET      "/api/favorites?user_id=demo_user_001"
+[GIN] 2026/06/13 - 10:15:52 | 200 | 158.87ms |  192.168.66.141 | GET      "/api/shopping-list?user_id=demo_user_001"
+[GIN] 2026/06/13 - 10:15:52 | 200 |   5.11ms |  192.168.66.141 | GET      "/api/favorites?user_id=demo_user_001"
+[GIN] 2026/06/13 - 10:16:32 | 200 |  12.92ms |  192.168.66.141 | GET      "/api/favorites?user_id=demo_user_001"
+[GIN] 2026/06/13 - 10:16:32 | 200 |  48.78ms |  192.168.66.141 | GET      "/api/recipes/daily"
+[GIN] 2026/06/13 - 10:16:36 | 200 |   7.59ms |  192.168.66.141 | GET      "/api/recipes/22"
+[GIN] 2026/06/13 - 10:16:38 | 200 |   8.07ms |  192.168.66.141 | GET      "/api/recipes/2"
+[GIN] 2026/06/13 - 10:16:39 | 200 |  11.97ms |  192.168.66.141 | GET      "/api/recipes/17"
+[GIN] 2026/06/13 - 10:16:40 | 200 |  16.02ms |  192.168.66.141 | GET      "/api/recipes/24"
+[GIN] 2026/06/13 - 10:16:41 | 200 | 146.85ms |  192.168.66.141 | GET      "/api/recipes/20"
+[GIN] 2026/06/13 - 10:16:47 | 200 |  49.16ms |  192.168.66.141 | GET      "/api/shopping-list?user_id=demo_user_001"
+[GIN] 2026/06/13 - 10:16:48 | 200 |   9.85ms |  192.168.66.141 | GET      "/api/favorites?user_id=demo_user_001"
+[GIN] 2026/06/13 - 10:16:51 | 200 |   6.06ms |  192.168.66.141 | GET      "/api/favorites?user_id=demo_user_001"
+[GIN] 2026/06/13 - 10:16:51 | 200 |  46.26ms |  192.168.66.141 | GET      "/api/recipes/daily"
+[GIN] 2026/06/13 - 10:17:04 | 200 |   4.29ms |  192.168.66.141 | GET      "/api/favorites?user_id=demo_user_001"
+[GIN] 2026/06/13 - 10:17:06 | 200 |  45.99ms |  192.168.66.141 | GET      "/api/shopping-list?user_id=demo_user_001"
+[GIN] 2026/06/13 - 10:17:07 | 200 |     57ms |  192.168.66.141 | GET      "/api/favorites?user_id=demo_user_001"
+[GIN] 2026/06/13 - 10:17:08 | 200 |  28.32ms |  192.168.66.141 | GET      "/api/recipes/daily"
+[GIN] 2026/06/13 - 10:17:08 | 200 |  10.29ms |  192.168.66.141 | GET      "/api/favorites?user_id=demo_user_001"
+[GIN] 2026/06/13 - 10:17:34 | 201 |   38.4ms |  192.168.66.141 | POST     "/api/shopping-list/from-recipe"
+[GIN] 2026/06/13 - 10:17:36 | 200 |  89.04ms |  192.168.66.141 | GET      "/api/shopping-list?user_id=demo_user_001"
+[GIN] 2026/06/13 - 10:17:37 | 200 |   5.94ms |  192.168.66.141 | GET      "/api/favorites?user_id=demo_user_001"
+[GIN] 2026/06/13 - 10:17:39 | 200 |  37.61ms |  192.168.66.141 | GET      "/api/recipes/daily"
+[GIN] 2026/06/13 - 10:17:39 | 200 | 108.79ms |  192.168.66.141 | GET      "/api/favorites?user_id=demo_user_001"
+[GIN] 2026/06/13 - 10:17:42 | 201 |   30.4ms |  192.168.66.141 | POST     "/api/favorites"
+[GIN] 2026/06/13 - 10:17:44 | 200 |  20.19ms |  192.168.66.141 | GET      "/api/favorites?user_id=demo_user_001"
+2026/06/13 10:24:41 Database initialized successfully
+2026/06/13 10:24:41 Seed data already exists, skipping
+[GIN-debug] [WARNING] Creating an Engine instance with the Logger and Recovery middleware already attached.
+
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] GET    /api/recipes/daily        --> go-chain/handlers.GetDailyRecommend (4 handlers)
+[GIN-debug] GET    /api/recipes              --> go-chain/handlers.GetRecipes (4 handlers)
+[GIN-debug] GET    /api/recipes/:id          --> go-chain/handlers.GetRecipeByID (4 handlers)
+[GIN-debug] GET    /api/categories           --> go-chain/handlers.GetCategories (4 handlers)
+[GIN-debug] POST   /api/favorites            --> go-chain/handlers.AddFavorite (4 handlers)
+[GIN-debug] DELETE /api/favorites/:recipe_id --> go-chain/handlers.RemoveFavorite (4 handlers)
+[GIN-debug] GET    /api/favorites            --> go-chain/handlers.GetFavorites (4 handlers)
+[GIN-debug] GET    /api/shopping-list        --> go-chain/handlers.GetShoppingList (4 handlers)
+[GIN-debug] POST   /api/shopping-list        --> go-chain/handlers.AddShoppingItem (4 handlers)
+[GIN-debug] POST   /api/shopping-list/from-recipe --> go-chain/handlers.AddShoppingFromRecipe (4 handlers)
+[GIN-debug] PUT    /api/shopping-list/:id    --> go-chain/handlers.UpdateShoppingItem (4 handlers)
+[GIN-debug] DELETE /api/shopping-list/:id    --> go-chain/handlers.DeleteShoppingItem (4 handlers)
+[GIN-debug] DELETE /api/shopping-list/checked/clear --> go-chain/handlers.ClearCheckedItems (4 handlers)
+[GIN-debug] POST   /api/upload               --> go-chain/handlers.UploadImage (4 handlers)
+[GIN-debug] GET    /api/images               --> go-chain/handlers.ListImages (4 handlers)
+[GIN-debug] PUT    /api/recipes/:id/image    --> go-chain/handlers.UpdateRecipeImage (4 handlers)
+[GIN-debug] POST   /api/recipes/assign-images --> go-chain/handlers.AssignImages (4 handlers)
+[GIN-debug] POST   /api/messages             --> go-chain/handlers.CreateMessage (4 handlers)
+[GIN-debug] GET    /api/messages             --> go-chain/handlers.GetMessages (4 handlers)
+[GIN-debug] DELETE /api/messages/:id         --> go-chain/handlers.DeleteMessage (4 handlers)
+[GIN-debug] GET    /uploads/*filepath        --> github.com/gin-gonic/gin.(*RouterGroup).createStaticHandler.func1 (4 handlers)
+[GIN-debug] HEAD   /uploads/*filepath        --> github.com/gin-gonic/gin.(*RouterGroup).createStaticHandler.func1 (4 handlers)
+[GIN-debug] GET    /images/*filepath         --> github.com/gin-gonic/gin.(*RouterGroup).createStaticHandler.func1 (4 handlers)
+[GIN-debug] HEAD   /images/*filepath         --> github.com/gin-gonic/gin.(*RouterGroup).createStaticHandler.func1 (4 handlers)
+2026/06/13 10:24:41 Server starting on :8080
+[GIN-debug] [WARNING] You trusted all proxies, this is NOT safe. We recommend you to set a value.
+Please check https://github.com/gin-gonic/gin/blob/master/docs/doc.md#dont-trust-all-proxies for details.
+[GIN-debug] Listening and serving HTTP on :8080
+2026/06/13 10:25:05 Database initialized successfully
+2026/06/13 10:25:05 Seed data already exists, skipping
+[GIN-debug] [WARNING] Creating an Engine instance with the Logger and Recovery middleware already attached.
+
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] GET    /api/recipes/daily        --> go-chain/handlers.GetDailyRecommend (4 handlers)
+[GIN-debug] GET    /api/recipes              --> go-chain/handlers.GetRecipes (4 handlers)
+[GIN-debug] GET    /api/recipes/:id          --> go-chain/handlers.GetRecipeByID (4 handlers)
+[GIN-debug] GET    /api/categories           --> go-chain/handlers.GetCategories (4 handlers)
+[GIN-debug] POST   /api/favorites            --> go-chain/handlers.AddFavorite (4 handlers)
+[GIN-debug] DELETE /api/favorites/:recipe_id --> go-chain/handlers.RemoveFavorite (4 handlers)
+[GIN-debug] GET    /api/favorites            --> go-chain/handlers.GetFavorites (4 handlers)
+[GIN-debug] GET    /api/shopping-list        --> go-chain/handlers.GetShoppingList (4 handlers)
+[GIN-debug] POST   /api/shopping-list        --> go-chain/handlers.AddShoppingItem (4 handlers)
+[GIN-debug] POST   /api/shopping-list/from-recipe --> go-chain/handlers.AddShoppingFromRecipe (4 handlers)
+[GIN-debug] PUT    /api/shopping-list/:id    --> go-chain/handlers.UpdateShoppingItem (4 handlers)
+[GIN-debug] DELETE /api/shopping-list/:id    --> go-chain/handlers.DeleteShoppingItem (4 handlers)
+[GIN-debug] DELETE /api/shopping-list/checked/clear --> go-chain/handlers.ClearCheckedItems (4 handlers)
+[GIN-debug] POST   /api/upload               --> go-chain/handlers.UploadImage (4 handlers)
+[GIN-debug] GET    /api/images               --> go-chain/handlers.ListImages (4 handlers)
+[GIN-debug] PUT    /api/recipes/:id/image    --> go-chain/handlers.UpdateRecipeImage (4 handlers)
+[GIN-debug] POST   /api/recipes/assign-images --> go-chain/handlers.AssignImages (4 handlers)
+[GIN-debug] POST   /api/messages             --> go-chain/handlers.CreateMessage (4 handlers)
+[GIN-debug] GET    /api/messages             --> go-chain/handlers.GetMessages (4 handlers)
+[GIN-debug] DELETE /api/messages/:id         --> go-chain/handlers.DeleteMessage (4 handlers)
+[GIN-debug] GET    /uploads/*filepath        --> github.com/gin-gonic/gin.(*RouterGroup).createStaticHandler.func1 (4 handlers)
+[GIN-debug] HEAD   /uploads/*filepath        --> github.com/gin-gonic/gin.(*RouterGroup).createStaticHandler.func1 (4 handlers)
+[GIN-debug] GET    /images/*filepath         --> github.com/gin-gonic/gin.(*RouterGroup).createStaticHandler.func1 (4 handlers)
+[GIN-debug] HEAD   /images/*filepath         --> github.com/gin-gonic/gin.(*RouterGroup).createStaticHandler.func1 (4 handlers)
+2026/06/13 10:25:05 Server starting on :8080
+[GIN-debug] [WARNING] You trusted all proxies, this is NOT safe. We recommend you to set a value.
+Please check https://github.com/gin-gonic/gin/blob/master/docs/doc.md#dont-trust-all-proxies for details.
+[GIN-debug] Listening and serving HTTP on :8080
+[GIN-debug] [ERROR] listen tcp :8080: bind: Only one usage of each socket address (protocol/network address/port) is normally permitted.
+2026/06/13 10:25:05 Failed to start server: listen tcp :8080: bind: Only one usage of each socket address (protocol/network address/port) is normally permitted.
+[GIN] 2026/06/13 - 10:31:43 | 201 |  22.77ms |             ::1 | POST     "/api/messages"
+[GIN] 2026/06/13 - 10:32:48 | 200 |  36.46ms |  192.168.66.141 | GET      "/api/recipes/daily"
+[GIN] 2026/06/13 - 10:32:48 | 200 |  17.02ms |  192.168.66.141 | GET      "/api/favorites?user_id=demo_user_001"
+[GIN] 2026/06/13 - 10:34:41 | 200 |   6.66ms |             ::1 | GET      "/api/messages?page=1&size=3"
+[GIN] 2026/06/13 - 10:34:41 | 404 |   8.69ms |             ::1 | DELETE   "/api/messages/1?user_id=wrong_user"
+[GIN] 2026/06/13 - 10:34:41 | 201 |  50.58ms |             ::1 | POST     "/api/messages"
+[GIN] 2026/06/13 - 10:34:42 | 200 |  21.18ms |             ::1 | DELETE   "/api/messages/1?user_id=demo_user_001"
+2026/06/13 11:13:33 Failed to initialize database: dial tcp 127.0.0.1:3306: connectex: No connection could be made because the target machine actively refused it.
+2026/06/13 11:20:34 Database initialized successfully
+2026/06/13 11:20:34 Seed data already exists, skipping
+[GIN-debug] [WARNING] Creating an Engine instance with the Logger and Recovery middleware already attached.
+
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] GET    /api/recipes/daily        --> go-chain/handlers.GetDailyRecommend (4 handlers)
+[GIN-debug] GET    /api/recipes              --> go-chain/handlers.GetRecipes (4 handlers)
+[GIN-debug] GET    /api/recipes/:id          --> go-chain/handlers.GetRecipeByID (4 handlers)
+[GIN-debug] GET    /api/categories           --> go-chain/handlers.GetCategories (4 handlers)
+[GIN-debug] POST   /api/favorites            --> go-chain/handlers.AddFavorite (4 handlers)
+[GIN-debug] DELETE /api/favorites/:recipe_id --> go-chain/handlers.RemoveFavorite (4 handlers)
+[GIN-debug] GET    /api/favorites            --> go-chain/handlers.GetFavorites (4 handlers)
+[GIN-debug] GET    /api/shopping-list        --> go-chain/handlers.GetShoppingList (4 handlers)
+[GIN-debug] POST   /api/shopping-list        --> go-chain/handlers.AddShoppingItem (4 handlers)
+[GIN-debug] POST   /api/shopping-list/from-recipe --> go-chain/handlers.AddShoppingFromRecipe (4 handlers)
+[GIN-debug] PUT    /api/shopping-list/:id    --> go-chain/handlers.UpdateShoppingItem (4 handlers)
+[GIN-debug] DELETE /api/shopping-list/:id    --> go-chain/handlers.DeleteShoppingItem (4 handlers)
+[GIN-debug] DELETE /api/shopping-list/checked/clear --> go-chain/handlers.ClearCheckedItems (4 handlers)
+[GIN-debug] POST   /api/upload               --> go-chain/handlers.UploadImage (4 handlers)
+[GIN-debug] GET    /api/images               --> go-chain/handlers.ListImages (4 handlers)
+[GIN-debug] PUT    /api/recipes/:id/image    --> go-chain/handlers.UpdateRecipeImage (4 handlers)
+[GIN-debug] POST   /api/recipes/assign-images --> go-chain/handlers.AssignImages (4 handlers)
+[GIN-debug] POST   /api/messages             --> go-chain/handlers.CreateMessage (4 handlers)
+[GIN-debug] GET    /api/messages             --> go-chain/handlers.GetMessages (4 handlers)
+[GIN-debug] DELETE /api/messages/:id         --> go-chain/handlers.DeleteMessage (4 handlers)
+[GIN-debug] GET    /uploads/*filepath        --> github.com/gin-gonic/gin.(*RouterGroup).createStaticHandler.func1 (4 handlers)
+[GIN-debug] HEAD   /uploads/*filepath        --> github.com/gin-gonic/gin.(*RouterGroup).createStaticHandler.func1 (4 handlers)
+[GIN-debug] GET    /images/*filepath         --> github.com/gin-gonic/gin.(*RouterGroup).createStaticHandler.func1 (4 handlers)
+[GIN-debug] HEAD   /images/*filepath         --> github.com/gin-gonic/gin.(*RouterGroup).createStaticHandler.func1 (4 handlers)
+2026/06/13 11:20:34 Server starting on :8080
+[GIN-debug] [WARNING] You trusted all proxies, this is NOT safe. We recommend you to set a value.
+Please check https://github.com/gin-gonic/gin/blob/master/docs/doc.md#dont-trust-all-proxies for details.
+[GIN-debug] Listening and serving HTTP on :8080
+[GIN-debug] [ERROR] listen tcp :8080: bind: Only one usage of each socket address (protocol/network address/port) is normally permitted.
+2026/06/13 11:20:34 Failed to start server: listen tcp :8080: bind: Only one usage of each socket address (protocol/network address/port) is normally permitted.
+2026/06/13 11:26:34 Database initialized successfully
+2026/06/13 11:26:34 Seed data already exists, skipping
+[GIN-debug] [WARNING] Creating an Engine instance with the Logger and Recovery middleware already attached.
+
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] GET    /api/recipes/daily        --> go-chain/handlers.GetDailyRecommend (4 handlers)
+[GIN-debug] GET    /api/recipes              --> go-chain/handlers.GetRecipes (4 handlers)
+[GIN-debug] GET    /api/recipes/:id          --> go-chain/handlers.GetRecipeByID (4 handlers)
+[GIN-debug] GET    /api/categories           --> go-chain/handlers.GetCategories (4 handlers)
+[GIN-debug] POST   /api/favorites            --> go-chain/handlers.AddFavorite (4 handlers)
+[GIN-debug] DELETE /api/favorites/:recipe_id --> go-chain/handlers.RemoveFavorite (4 handlers)
+[GIN-debug] GET    /api/favorites            --> go-chain/handlers.GetFavorites (4 handlers)
+[GIN-debug] GET    /api/shopping-list        --> go-chain/handlers.GetShoppingList (4 handlers)
+[GIN-debug] POST   /api/shopping-list        --> go-chain/handlers.AddShoppingItem (4 handlers)
+[GIN-debug] POST   /api/shopping-list/from-recipe --> go-chain/handlers.AddShoppingFromRecipe (4 handlers)
+[GIN-debug] PUT    /api/shopping-list/:id    --> go-chain/handlers.UpdateShoppingItem (4 handlers)
+[GIN-debug] DELETE /api/shopping-list/:id    --> go-chain/handlers.DeleteShoppingItem (4 handlers)
+[GIN-debug] DELETE /api/shopping-list/checked/clear --> go-chain/handlers.ClearCheckedItems (4 handlers)
+[GIN-debug] POST   /api/upload               --> go-chain/handlers.UploadImage (4 handlers)
+[GIN-debug] GET    /api/images               --> go-chain/handlers.ListImages (4 handlers)
+[GIN-debug] PUT    /api/recipes/:id/image    --> go-chain/handlers.UpdateRecipeImage (4 handlers)
+[GIN-debug] POST   /api/recipes/assign-images --> go-chain/handlers.AssignImages (4 handlers)
+[GIN-debug] POST   /api/messages             --> go-chain/handlers.CreateMessage (4 handlers)
+[GIN-debug] GET    /api/messages             --> go-chain/handlers.GetMessages (4 handlers)
+[GIN-debug] DELETE /api/messages/:id         --> go-chain/handlers.DeleteMessage (4 handlers)
+[GIN-debug] GET    /uploads/*filepath        --> github.com/gin-gonic/gin.(*RouterGroup).createStaticHandler.func1 (4 handlers)
+[GIN-debug] HEAD   /uploads/*filepath        --> github.com/gin-gonic/gin.(*RouterGroup).createStaticHandler.func1 (4 handlers)
+[GIN-debug] GET    /images/*filepath         --> github.com/gin-gonic/gin.(*RouterGroup).createStaticHandler.func1 (4 handlers)
+[GIN-debug] HEAD   /images/*filepath         --> github.com/gin-gonic/gin.(*RouterGroup).createStaticHandler.func1 (4 handlers)
+2026/06/13 11:26:34 Server starting on :8080
+[GIN-debug] [WARNING] You trusted all proxies, this is NOT safe. We recommend you to set a value.
+Please check https://github.com/gin-gonic/gin/blob/master/docs/doc.md#dont-trust-all-proxies for details.
+[GIN-debug] Listening and serving HTTP on :8080
+2026/06/13 11:36:03 Database initialized successfully
+2026/06/13 11:36:03 Seed data already exists, skipping
+[GIN-debug] [WARNING] Creating an Engine instance with the Logger and Recovery middleware already attached.
+
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] GET    /api/recipes/daily        --> go-chain/handlers.GetDailyRecommend (4 handlers)
+[GIN-debug] GET    /api/recipes              --> go-chain/handlers.GetRecipes (4 handlers)
+[GIN-debug] GET    /api/recipes/:id          --> go-chain/handlers.GetRecipeByID (4 handlers)
+[GIN-debug] GET    /api/categories           --> go-chain/handlers.GetCategories (4 handlers)
+[GIN-debug] POST   /api/favorites            --> go-chain/handlers.AddFavorite (4 handlers)
+[GIN-debug] DELETE /api/favorites/:recipe_id --> go-chain/handlers.RemoveFavorite (4 handlers)
+[GIN-debug] GET    /api/favorites            --> go-chain/handlers.GetFavorites (4 handlers)
+[GIN-debug] GET    /api/shopping-list        --> go-chain/handlers.GetShoppingList (4 handlers)
+[GIN-debug] POST   /api/shopping-list        --> go-chain/handlers.AddShoppingItem (4 handlers)
+[GIN-debug] POST   /api/shopping-list/from-recipe --> go-chain/handlers.AddShoppingFromRecipe (4 handlers)
+[GIN-debug] PUT    /api/shopping-list/:id    --> go-chain/handlers.UpdateShoppingItem (4 handlers)
+[GIN-debug] DELETE /api/shopping-list/:id    --> go-chain/handlers.DeleteShoppingItem (4 handlers)
+[GIN-debug] DELETE /api/shopping-list/checked/clear --> go-chain/handlers.ClearCheckedItems (4 handlers)
+[GIN-debug] POST   /api/upload               --> go-chain/handlers.UploadImage (4 handlers)
+[GIN-debug] GET    /api/images               --> go-chain/handlers.ListImages (4 handlers)
+[GIN-debug] PUT    /api/recipes/:id/image    --> go-chain/handlers.UpdateRecipeImage (4 handlers)
+[GIN-debug] POST   /api/recipes/assign-images --> go-chain/handlers.AssignImages (4 handlers)
+[GIN-debug] POST   /api/messages             --> go-chain/handlers.CreateMessage (4 handlers)
+[GIN-debug] GET    /api/messages             --> go-chain/handlers.GetMessages (4 handlers)
+[GIN-debug] DELETE /api/messages/:id         --> go-chain/handlers.DeleteMessage (4 handlers)
+[GIN-debug] GET    /uploads/*filepath        --> github.com/gin-gonic/gin.(*RouterGroup).createStaticHandler.func1 (4 handlers)
+[GIN-debug] HEAD   /uploads/*filepath        --> github.com/gin-gonic/gin.(*RouterGroup).createStaticHandler.func1 (4 handlers)
+[GIN-debug] GET    /images/*filepath         --> github.com/gin-gonic/gin.(*RouterGroup).createStaticHandler.func1 (4 handlers)
+[GIN-debug] HEAD   /images/*filepath         --> github.com/gin-gonic/gin.(*RouterGroup).createStaticHandler.func1 (4 handlers)
+2026/06/13 11:36:03 Server starting on :8080
+[GIN-debug] [WARNING] You trusted all proxies, this is NOT safe. We recommend you to set a value.
+Please check https://github.com/gin-gonic/gin/blob/master/docs/doc.md#dont-trust-all-proxies for details.
+[GIN-debug] Listening and serving HTTP on :8080
+2026/06/13 11:36:03 Database initialized successfully
+2026/06/13 11:36:03 Seed data already exists, skipping
+[GIN-debug] [WARNING] Creating an Engine instance with the Logger and Recovery middleware already attached.
+
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] GET    /api/recipes/daily        --> go-chain/handlers.GetDailyRecommend (4 handlers)
+[GIN-debug] GET    /api/recipes              --> go-chain/handlers.GetRecipes (4 handlers)
+[GIN-debug] GET    /api/recipes/:id          --> go-chain/handlers.GetRecipeByID (4 handlers)
+[GIN-debug] GET    /api/categories           --> go-chain/handlers.GetCategories (4 handlers)
+[GIN-debug] POST   /api/favorites            --> go-chain/handlers.AddFavorite (4 handlers)
+[GIN-debug] DELETE /api/favorites/:recipe_id --> go-chain/handlers.RemoveFavorite (4 handlers)
+[GIN-debug] GET    /api/favorites            --> go-chain/handlers.GetFavorites (4 handlers)
+[GIN-debug] GET    /api/shopping-list        --> go-chain/handlers.GetShoppingList (4 handlers)
+[GIN-debug] POST   /api/shopping-list        --> go-chain/handlers.AddShoppingItem (4 handlers)
+[GIN-debug] POST   /api/shopping-list/from-recipe --> go-chain/handlers.AddShoppingFromRecipe (4 handlers)
+[GIN-debug] PUT    /api/shopping-list/:id    --> go-chain/handlers.UpdateShoppingItem (4 handlers)
+[GIN-debug] DELETE /api/shopping-list/:id    --> go-chain/handlers.DeleteShoppingItem (4 handlers)
+[GIN-debug] DELETE /api/shopping-list/checked/clear --> go-chain/handlers.ClearCheckedItems (4 handlers)
+[GIN-debug] POST   /api/upload               --> go-chain/handlers.UploadImage (4 handlers)
+[GIN-debug] GET    /api/images               --> go-chain/handlers.ListImages (4 handlers)
+[GIN-debug] PUT    /api/recipes/:id/image    --> go-chain/handlers.UpdateRecipeImage (4 handlers)
+[GIN-debug] POST   /api/recipes/assign-images --> go-chain/handlers.AssignImages (4 handlers)
+[GIN-debug] POST   /api/messages             --> go-chain/handlers.CreateMessage (4 handlers)
+[GIN-debug] GET    /api/messages             --> go-chain/handlers.GetMessages (4 handlers)
+[GIN-debug] DELETE /api/messages/:id         --> go-chain/handlers.DeleteMessage (4 handlers)
+[GIN-debug] GET    /uploads/*filepath        --> github.com/gin-gonic/gin.(*RouterGroup).createStaticHandler.func1 (4 handlers)
+[GIN-debug] HEAD   /uploads/*filepath        --> github.com/gin-gonic/gin.(*RouterGroup).createStaticHandler.func1 (4 handlers)
+[GIN-debug] GET    /images/*filepath         --> github.com/gin-gonic/gin.(*RouterGroup).createStaticHandler.func1 (4 handlers)
+[GIN-debug] HEAD   /images/*filepath         --> github.com/gin-gonic/gin.(*RouterGroup).createStaticHandler.func1 (4 handlers)
+2026/06/13 11:36:03 Server starting on :8080
+[GIN-debug] [WARNING] You trusted all proxies, this is NOT safe. We recommend you to set a value.
+Please check https://github.com/gin-gonic/gin/blob/master/docs/doc.md#dont-trust-all-proxies for details.
+[GIN-debug] Listening and serving HTTP on :8080
+[GIN-debug] [ERROR] listen tcp :8080: bind: Only one usage of each socket address (protocol/network address/port) is normally permitted.
+2026/06/13 11:36:03 Failed to start server: listen tcp :8080: bind: Only one usage of each socket address (protocol/network address/port) is normally permitted.

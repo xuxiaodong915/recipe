@@ -1,0 +1,41 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(go run *)",
+      "Bash(sleep 3 && cat /c/Users/Administrator/AppData/Local/Temp/claude/e--GO-recipe/9a0edf9e-919c-4bac-bec3-dd89eeffe5af/tasks/bntv7553y.output 2>/dev/null | tail -20)",
+      "Read(//c/Users/Administrator/AppData/Local/Temp/claude/e--GO-recipe/9a0edf9e-919c-4bac-bec3-dd89eeffe5af/tasks/**)",
+      "Bash(taskkill /PID 27188 /F)",
+      "Bash(taskkill //PID 27188 //F)",
+      "Bash(curl -s http://localhost:8080/api/categories)",
+      "Bash(curl -s http://localhost:8080/api/recipes/daily)",
+      "Bash(curl -s http://localhost:8080/api/recipes)",
+      "Bash(sc query *)",
+      "Bash(tasklist //FI \"PID eq 27600\")",
+      "Bash(tasklist //FI \"PID eq 24156\")",
+      "Bash(taskkill //PID 2664 //F)",
+      "Bash(taskkill //PID 14468 //F)",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\('recipe:', d['recipe']['name'] if d['recipe'] else 'None'\\); print\\('backup count:', len\\(d['backup']\\)\\); [print\\(f' - {b[\\\\\"name\\\\\"]}'\\) for b in d['backup'][:5]]\")",
+      "Bash(curl -s \"http://localhost:8080/api/recipes/daily\")",
+      "Bash(go install *)",
+      "Bash(curl -s --max-time 5 \"https://upload.wikimedia.org/wikipedia/commons/3/3f/Mapo_tofu.JPG\" -o /dev/null -w \"%{http_code} %{size_download}\")",
+      "Bash(curl -s --max-time 5 \"https://www.themealdb.com/images/media/meals/abc123.jpg\" -o /dev/null -w \"%{http_code}\")",
+      "Bash(curl -s --max-time 5 \"https://www.themealdb.com/api/json/v1/1/search.php?s=Kung_Pao_Chicken\")",
+      "Bash(curl -sI --max-time 5 \"https://www.foodiesfeed.com/wp-content/uploads/2024/01/chinese-dish.jpg\")",
+      "Bash(curl -s --max-time 5 \"https://foodish-api.com/api/\")",
+      "Bash(curl -s --max-time 5 \"https://raw.githubusercontent.com/Anduin2017/HowToCook/master/README.md\")",
+      "Bash(curl -s --max-time 5 \"https://commons.wikimedia.org/wiki/File:Mapo_tofu.JPG\")",
+      "Bash(curl -sI -L --max-time 5 \"https://commons.wikimedia.org/wiki/Special:FilePath/Mapo_tofu.JPG\")",
+      "Bash(DB_HOST=127.0.0.1 DB_PORT=3307 go run cmd/update_images.go)",
+      "Bash(curl -s \"https://www.themealdb.com/api/json/v1/1/filter.php?a=Chinese\")",
+      "Bash(python3 -c ' *)",
+      "Bash(curl -s \"https://www.themealdb.com/api/json/v1/1/search.php?s=Steamed_Fish\")",
+      "Bash(curl -s \"https://www.themealdb.com/api/json/v1/1/search.php?s=Pancake\")",
+      "Bash(curl -s \"https://www.themealdb.com/api/json/v1/1/search.php?s=Ramen\")",
+      "Bash(curl -s \"https://www.themealdb.com/api/json/v1/1/search.php?s=Custard\")",
+      "Bash(curl -s \"https://www.themealdb.com/api/json/v1/1/search.php?s=Barbecue_Pork\")",
+      "Bash(curl -s \"http://192.168.66.141:8088/api/recipes/daily\")",
+      "Bash(DB_HOST=127.0.0.1 DB_PORT=3307 go run cmd/download_images.go)",
+      "Bash(curl -s --max-time 30 \"https://www.themealdb.com/images/media/meals/yx8j1i1763484612.jpg\" -o e:/GO/recipe/wechat-server/images/steamed_fish.jpg)"
+    ]
+  }
+}

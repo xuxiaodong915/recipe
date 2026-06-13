@@ -2,6 +2,7 @@ package handlers
 
 import (
 	"encoding/json"
+	"log"
 	"math/rand"
 	"net/http"
 	"strconv"
@@ -36,7 +37,10 @@ func GetDailyRecommend(c *gin.Context) {
 
 	// Get backup list (other recipes, up to 5)
 	var backups []models.Recipe
-	db.Preload("Category").Where("id != ?", recipe.ID).Order("RANDOM()").Limit(5).Find(&backups)
+	result := db.Preload("Category").Where("id != ?", recipe.ID).Order("RAND()").Limit(5).Find(&backups)
+	if result.Error != nil {
+		log.Printf("Error fetching backup recipes: %v", result.Error)
+	}
 
 	backupBriefs := make([]models.RecipeBrief, len(backups))
 	for i, b := range backups {

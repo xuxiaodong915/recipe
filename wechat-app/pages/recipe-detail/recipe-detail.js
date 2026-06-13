@@ -12,7 +12,9 @@ Page({
   data: {
     recipe: {},
     loading: true,
-    isFavorited: false
+    isFavorited: false,
+    showGallery: false,
+    galleryImages: []
   },
 
   onLoad(options) {
@@ -100,8 +102,13 @@ Page({
   replaceImage() {
     const { recipe } = this.data
     wx.showActionSheet({
-      itemList: ['从手机相册选择', '拍照'],
+      itemList: ['从手机相册选择', '拍照', '从已上传图片选择'],
       success: (res) => {
+        if (res.tapIndex === 2) {
+          // Choose from uploaded gallery
+          this.chooseFromGallery()
+          return
+        }
         wx.chooseMedia({
           mediaType: ['image'],
           sourceType: [res.tapIndex === 0 ? 'album' : 'camera'],
@@ -112,6 +119,62 @@ Page({
           }
         })
       }
+    })
+  },
+
+  async chooseFromGallery() {
+    this.setData({ loading: true })
+    try {
+      const images = await api.listImages()
+      const baseUrl = getApp().globalData.baseUrl
+      const host = baseUrl.replace(/\/api$/, '')
+      const resolved = (images || []).map(img => ({
+        ...img,
+        url: host + img.url
+      }))
+      this.setData({
+        loading: false,
+        showGallery: true,
+        galleryImages: resolved
+      })
+    } catch (err) {
+      this.setData({ loading: false })
+      util.showToast('加载图片库失败')
+    }
+  },
+
+  async selectGalleryImage(e) {
+    const imageUrl = e.currentTarget.dataset.url
+    const { recipe } = this.data
+    this.setData({ showGallery: false })
+
+    try {
+      await api.updateRecipeImage(recipe.id, imageUrl)
+      const app = getApp()
+      app.globalData.updatedImages[recipe.id] = Date.now()
+
+      util.showToast('图片已更换', 'success')
+
+      const updated = await api.getRecipeDetail(recipe.id)
+      updated.emoji = CATEGORY_EMOJIS[updated.category] || '🍳'
+      if (updated.image_url) {
+        updated.image_url = util.getImageUrl(updated.image_url) + '?_t=' + app.globalData.updatedImages[recipe.id]
+      }
+      this.setData({ recipe: updated })
+      wx.setNavigationBarTitle({ title: updated.name })
+    } catch (err) {
+      util.showToast(err.msg || '更换失败')
+    }
+  },
+
+  closeGallery() {
+    this.setData({ showGallery: false })
+  },
+
+  goToMessages() {
+    const { recipe } = this.data
+    wx.navigateTo({
+      url: `/pages/message-board/message-board?recipe_id=${recipe.id}&recipe_name=${encodeURIComponent(recipe.name)}`
     })
   },
 

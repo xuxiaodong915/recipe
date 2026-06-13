@@ -14,7 +14,7 @@ var DB *gorm.DB
 func Init(cfg *config.Config) error {
 	var err error
 	DB, err = gorm.Open(mysql.Open(cfg.DSN()), &gorm.Config{
-		Logger: logger.Default.LogMode(logger.Warn),
+		Logger: logger.Default.LogMode(logger.Info),
 	})
 	if err != nil {
 		return err
@@ -26,6 +26,7 @@ func Init(cfg *config.Config) error {
 		&models.Recipe{},
 		&models.Favorite{},
 		&models.ShoppingItem{},
+		&models.Message{},
 	)
 	if err != nil {
 		return err

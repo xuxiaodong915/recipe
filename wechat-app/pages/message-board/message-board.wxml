@@ -1,0 +1,81 @@
+<!-- pages/message-board/message-board.wxml -->
+<view class="page">
+  <!-- Loading state -->
+  <view wx:if="{{loading}}" class="loading-container">
+    <view class="skeleton skeleton-card" wx:for="{{[1,2,3]}}" wx:key="index"></view>
+  </view>
+
+  <!-- Content -->
+  <block wx:else>
+    <!-- Recipe context bar -->
+    <view class="context-bar" wx:if="{{recipeFilter}}">
+      <text class="context-label">💬 讨论：{{recipeFilter.name}}</text>
+      <text class="clear-filter" bindtap="clearFilter">查看全部</text>
+    </view>
+
+    <!-- Message list -->
+    <scroll-view
+      class="msg-list"
+      scroll-y
+      refresher-enabled
+      refresher-triggered="{{refreshing}}"
+      bindrefresherrefresh="onPullDownRefresh"
+      bindscrolltolower="loadMore"
+    >
+      <view class="msg-card card" wx:for="{{messages}}" wx:key="id">
+        <view class="msg-header">
+          <view class="msg-avatar">{{item.user_name[0]}}</view>
+          <view class="msg-meta">
+            <text class="msg-name">{{item.user_name}}</text>
+            <text class="msg-time">{{item.created_at}}</text>
+          </view>
+          <view
+            class="msg-delete"
+            wx:if="{{item.user_id === currentUserId}}"
+            data-id="{{item.id}}"
+            catchtap="deleteMessage"
+          >删除</view>
+        </view>
+        <text class="msg-content">{{item.content}}</text>
+        <view
+          class="msg-recipe-link"
+          wx:if="{{item.recipe}}"
+          data-id="{{item.recipe.id}}"
+          bindtap="goToRecipe"
+        >
+          <text>📖 {{item.recipe.name}}</text>
+        </view>
+      </view>
+
+      <view wx:if="{{!hasMore && messages.length > 0}}" class="no-more">-- 没有更多了 --</view>
+
+      <!-- Empty state -->
+      <view wx:if="{{messages.length === 0}}" class="empty">
+        <text class="empty-icon">💬</text>
+        <text class="empty-text">还没有留言</text>
+        <text class="empty-hint">来抢沙发吧！说说你对菜谱的看法</text>
+      </view>
+
+      <!-- Bottom spacer for input bar -->
+      <view style="height: 160rpx;"></view>
+    </scroll-view>
+
+    <!-- Input bar (fixed bottom) -->
+    <view class="input-bar">
+      <textarea
+        class="msg-input"
+        value="{{inputContent}}"
+        bindinput="onInputChange"
+        placeholder="说点什么..."
+        maxlength="500"
+        auto-height
+        adjust-position="{{false}}"
+      />
+      <button
+        class="send-btn"
+        bindtap="submitMessage"
+        disabled="{{sending || !canSend}}"
+      >发送</button>
+    </view>
+  </block>
+</view>

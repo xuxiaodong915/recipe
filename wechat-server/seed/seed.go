@@ -30,7 +30,7 @@ func Seed() {
 		{Name: "素菜", Icon: "🥬"},
 		{Name: "面食", Icon: "🍜"},
 	}
-	db.Create(&categories)
+	if result := db.Create(&categories); result.Error != nil { log.Printf("Seed error inserting categories: %v", result.Error); return }
 
 	// Build category lookup
 	catMap := make(map[string]uint)
@@ -242,7 +242,7 @@ func Seed() {
 			CookTime:    r.CookTime,
 			Difficulty:  r.Difficulty,
 		}
-		db.Create(&recipe)
+		if result := db.Create(&recipe); result.Error != nil { log.Printf("Seed error inserting recipe %s: %v", r.Name, result.Error); return }
 	}
 
 	log.Printf("Seed completed: %d categories, %d recipes", len(categories), len(recipes))

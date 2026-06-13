@@ -41,6 +41,10 @@
             <view class="card-image card-image-fallback" wx:else>
               <text class="image-emoji">{{item.emoji}}</text>
             </view>
+            <!-- Replace image button on current card only -->
+            <view class="replace-img-btn" wx:if="{{index === 0}}" catchtap="replaceCurrentImage">
+              <text>📷</text>
+            </view>
             <view class="card-body">
               <text class="recipe-name">{{item.name}}</text>
               <view class="tags-row">
@@ -79,6 +83,11 @@
         <text class="action-icon">📖</text>
         <text class="action-label">详情</text>
       </view>
+
+      <view class="action-btn" bindtap="goToMessages">
+        <text class="action-icon">💬</text>
+        <text class="action-label">留言</text>
+      </view>
     </view>
 
     <!-- Backup list -->
@@ -98,6 +107,33 @@
           <text class="backup-meta">{{item.cook_time}} · {{item.difficulty}}</text>
         </view>
       </scroll-view>
+    </view>
+
+    <!-- Gallery overlay -->
+    <view class="gallery-overlay" wx:if="{{showGallery}}" catchtap="closeGallery">
+      <view class="gallery-panel" catchtap="">
+        <view class="gallery-header">
+          <text class="gallery-title">选择图片</text>
+          <text class="gallery-close" bindtap="closeGallery">✕</text>
+        </view>
+        <scroll-view class="gallery-scroll" scroll-y>
+          <view class="gallery-grid" wx:if="{{galleryImages.length > 0}}">
+            <view
+              class="gallery-item"
+              wx:for="{{galleryImages}}"
+              wx:key="filename"
+              data-url="{{item.url}}"
+              bindtap="selectGalleryImage"
+            >
+              <image class="gallery-thumb" src="{{item.url}}" mode="aspectFill"></image>
+            </view>
+          </view>
+          <view wx:else class="gallery-empty">
+            <text class="empty-icon">🖼️</text>
+            <text>还没有上传过图片</text>
+          </view>
+        </scroll-view>
+      </view>
     </view>
   </view>
 </view>
